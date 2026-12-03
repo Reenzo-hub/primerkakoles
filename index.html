@@ -616,8 +616,8 @@
       border-radius: var(--radius);
     }
     .sale-heading .section-label { color: #ffae79; }
-    .sale-heading .section-title { color: #fff; text-wrap: balance; }
-    .sale-heading .section-sub { color: #e6ded8; margin-inline: auto; }
+    .sale-heading .section-title { color: #fff; text-wrap: balance; line-height: 1.2; margin-bottom: 1rem; }
+    .sale-heading .section-sub { color: #e6ded8; margin-inline: auto; text-wrap: pretty; }
     .pricing.on-sale .pricing-qty { color: var(--accent); }
     .pricing-qty s {
       font-size: .58em;
@@ -1500,7 +1500,7 @@
       <div class="pricing-header sale-heading sale-only">
         <p class="section-label">Чёрная пятница · 3–6 декабря</p>
         <h2 class="section-title">Вдвое больше примерок за ту же цену</h2>
-        <p class="section-sub">Оформите счёт до конца 6 декабря по Москве. Акция действует на розничные пакеты на сайте, в Telegram и MAX.</p>
+        <p class="section-sub">На сайте, в Telegram и MAX. Оформите счёт за розничный пакет до конца 6 декабря по Москве.</p>
       </div>
       <div class="pricing-header regular-only">
         <p class="section-label">Тарифы</p>
@@ -1556,6 +1556,10 @@
       <script>
         (() => {
           const pricing = document.getElementById('pricing');
+          const header = document.querySelector('header');
+          const alignPricing = () => { pricing.style.scrollMarginTop = header.offsetHeight + 'px'; };
+          alignPricing();
+          if ('ResizeObserver' in window) new ResizeObserver(alignPricing).observe(header);
           const start = Date.parse('2026-12-03T00:00:00+03:00');
           const end = Date.parse('2026-12-07T00:00:00+03:00');
           const buttons = Array.from(pricing.querySelectorAll('.pricing-cards [data-ym-package]'),
