@@ -603,6 +603,31 @@
       margin-bottom: 3rem;
     }
 
+    #hero-offer[hidden] { display: none; }
+    #hero-offer { text-decoration: none; background: #191716; color: #ffba89; }
+    #hero-offer:hover { text-decoration: underline; }
+    .pricing .sale-only, .pricing.on-sale .regular-only,
+    .pricing.on-sale .pricing-cards .pricing-discount { display: none; }
+    .pricing.on-sale .sale-only { display: block; }
+    .pricing.on-sale .sale-heading {
+      background: #191716;
+      color: #fff;
+      padding: clamp(1.5rem, 4vw, 2.5rem) 1.25rem;
+      border-radius: var(--radius);
+    }
+    .sale-heading .section-label { color: #ffae79; }
+    .sale-heading .section-title { color: #fff; text-wrap: balance; }
+    .sale-heading .section-sub { color: #e6ded8; margin-inline: auto; }
+    .pricing.on-sale .pricing-qty { color: var(--accent); }
+    .pricing-qty s {
+      font-size: .58em;
+      font-weight: 500;
+      color: var(--muted);
+      vertical-align: middle;
+      text-decoration-thickness: 2px;
+    }
+    .pricing.on-sale .pricing-cards .pricing-per { font-size: .95rem; margin-bottom: 1.25rem; }
+
     .pricing-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1357,7 +1382,8 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-badge">Примерка дисков по фото автомобиля</div>
+    <div class="hero-badge" id="hero-standard">Примерка дисков по фото автомобиля</div>
+    <a class="hero-badge" id="hero-offer" href="#pricing" hidden>Чёрная пятница · Вдвое больше примерок до 6 декабря включительно ↓</a>
     <h1>Примерь любые диски на авто онлайн. <em>Первая примерка в подарок</em></h1>
     <p>
       Загрузи фото автомобиля и выбранных дисков. ИИ покажет результат,
@@ -1471,7 +1497,12 @@
   <!-- PRICING -->
   <section class="pricing" id="pricing">
     <div class="pricing-inner">
-      <div class="pricing-header">
+      <div class="pricing-header sale-heading sale-only">
+        <p class="section-label">Чёрная пятница · 3–6 декабря</p>
+        <h2 class="section-title">Вдвое больше примерок за ту же цену</h2>
+        <p class="section-sub">Оформите счёт до конца 6 декабря по Москве. Акция действует на розничные пакеты на сайте, в Telegram и MAX.</p>
+      </div>
+      <div class="pricing-header regular-only">
         <p class="section-label">Тарифы</p>
         <h2 class="section-title">Выбери свой пакет</h2>
         <p class="section-sub">Одна примерка — уже результат. Пакет — экономия на каждом диске.</p>
@@ -1481,11 +1512,14 @@
         <!-- 1 примерка -->
         <div class="pricing-card">
           <div class="pricing-card-label">Попробовать</div>
-          <div class="pricing-qty">1 <sub>шт</sub></div>
-          <div class="pricing-unit">примерка</div>
+          <div class="pricing-qty regular-only">1 <sub>шт</sub></div>
+          <div class="pricing-unit regular-only">примерка</div>
+          <div class="pricing-qty sale-only" aria-label="Было 1, стало 2"><s>1</s> 2</div>
+          <div class="pricing-unit sale-only">примерки</div>
           <div class="pricing-divider"></div>
           <div class="pricing-price">60 ₽</div>
-          <div class="pricing-per">60 ₽ за примерку</div>
+          <div class="pricing-per regular-only">60 ₽ за примерку</div>
+          <div class="pricing-per sale-only">30 ₽ за примерку</div>
           <a class="pricing-btn" href="https://app.primerkakoles.ru/cabinet" target="_blank" rel="noopener" data-ym-goal="tariff_select" data-ym-placement="pricing_1" data-ym-package="1" data-ym-price="60">Попробовать</a>
         </div>
 
@@ -1493,11 +1527,13 @@
         <div class="pricing-card hot">
           <div class="pricing-badge">🔥 Популярный</div>
           <div class="pricing-card-label">Оптимальный выбор</div>
-          <div class="pricing-qty">5 <sub>шт</sub></div>
+          <div class="pricing-qty regular-only">5 <sub>шт</sub></div>
+          <div class="pricing-qty sale-only" aria-label="Было 5, стало 10"><s>5</s> 10</div>
           <div class="pricing-unit">примерок</div>
           <div class="pricing-divider"></div>
           <div class="pricing-price">199 ₽</div>
-          <div class="pricing-per">40 ₽ за примерку</div>
+          <div class="pricing-per regular-only">40 ₽ за примерку</div>
+          <div class="pricing-per sale-only">19,90 ₽ за примерку</div>
           <div class="pricing-discount">Экономия 18%</div>
           <a class="pricing-btn" href="https://app.primerkakoles.ru/cabinet" target="_blank" rel="noopener" data-ym-goal="tariff_select" data-ym-placement="pricing_5" data-ym-package="5" data-ym-price="199">Выбрать пакет</a>
         </div>
@@ -1505,15 +1541,40 @@
         <!-- 10 примерок -->
         <div class="pricing-card">
           <div class="pricing-card-label">Выгодный</div>
-          <div class="pricing-qty">10 <sub>шт</sub></div>
+          <div class="pricing-qty regular-only">10 <sub>шт</sub></div>
+          <div class="pricing-qty sale-only" aria-label="Было 10, стало 20"><s>10</s> 20</div>
           <div class="pricing-unit">примерок</div>
           <div class="pricing-divider"></div>
           <div class="pricing-price">349 ₽</div>
-          <div class="pricing-per">35 ₽ за примерку</div>
+          <div class="pricing-per regular-only">35 ₽ за примерку</div>
+          <div class="pricing-per sale-only">17,45 ₽ за примерку</div>
           <div class="pricing-discount">Экономия 29%</div>
           <a class="pricing-btn" href="https://app.primerkakoles.ru/cabinet" target="_blank" rel="noopener" data-ym-goal="tariff_select" data-ym-placement="pricing_10" data-ym-package="10" data-ym-price="349">Выбрать пакет</a>
         </div>
       </div>
+
+      <script>
+        (() => {
+          const pricing = document.getElementById('pricing');
+          const start = Date.parse('2026-12-03T00:00:00+03:00');
+          const end = Date.parse('2026-12-07T00:00:00+03:00');
+          const buttons = Array.from(pricing.querySelectorAll('.pricing-cards [data-ym-package]'),
+            link => ({ link, base: Number(link.dataset.ymPackage) }));
+          let timer;
+          function refreshOffer() {
+            clearTimeout(timer);
+            const now = Date.now();
+            const active = now >= start && now < end;
+            pricing.classList.toggle('on-sale', active);
+            document.getElementById('hero-standard').style.display = active ? 'none' : '';
+            document.getElementById('hero-offer').hidden = !active;
+            for (const { link, base } of buttons) link.dataset.ymPackage = String(active ? base * 2 : base);
+            if (now < end) timer = setTimeout(refreshOffer, Math.min((active ? end : start) - now, 86400000));
+          }
+          refreshOffer();
+          window.addEventListener('pageshow', refreshOffer);
+        })();
+      </script>
 
       <!-- Бизнес-тарифы -->
       <p class="pricing-biz-label">Для бизнеса</p>
